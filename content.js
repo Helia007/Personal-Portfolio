@@ -133,8 +133,8 @@ projects: [
     status:   'Just joined',
     featured: false,
     summary:  'TU/e\'s Art & Tech student team, designing and building interactive light installations, known for its work at GLOW Eindhoven.',
-    image:    '',
-    icon:     'bulb',                        // drawn tile until there is a photo or logo
+    image:    'assets/projects/ignite-logo.jpg',
+    icon:     'bulb',                        // used only if the image is missing
     gallery:  [],
     tags:     ['Electronics', 'Interactive light', 'Teamwork'],
     highlights: [

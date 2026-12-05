@@ -142,10 +142,10 @@ projects: [
     year:     '2026',
     role:     'Research, idea, slides and pitch',
     status:   '',
-    featured: false,
+    featured: true,
     summary:  'A consulting challenge for Ballast Nedam at the AI & Data Summit (Soapbox Challenges, Microsoft): a decision framework for where construction robots add value.',
-    image:    '',
-    gallery:  [],
+    image:    'assets/projects/robot-framework-pitch.jpg',
+    gallery:  ['assets/projects/robot-framework-pitch-full.jpg'],
     tags:     ['Decision frameworks', 'Robotics strategy', 'Research', 'Pitching'],
     highlights: [
       'As a team, built a weighted scoring framework: use a robot, test it first, or keep people.',

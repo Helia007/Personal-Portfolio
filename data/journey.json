@@ -1,0 +1,122 @@
+[
+  {
+    "when": "May 2023",
+    "title": "Entrepreneurship",
+    "place": "Harvard Business School Online",
+    "text": "Business modelling, product development and pitching, a first taste of turning ideas into something real.",
+    "icon": "spark",
+    "image": "",
+    "project": "",
+    "highlight": false
+  },
+  {
+    "when": "Jul 2023",
+    "title": "Engineering intern",
+    "place": "Shell · Amsterdam",
+    "text": "Tracked technical components, tools and documentation for the Mechanical Engineering department.",
+    "icon": "gear",
+    "image": "",
+    "project": "",
+    "highlight": false
+  },
+  {
+    "when": "2024 – 2025",
+    "title": "Inclusive technology for visually impaired children",
+    "place": "With LightHouse · The Hague",
+    "text": "From interviews with teachers to CAD models of a learning device.",
+    "icon": "hand",
+    "image": "assets/projects/lighthouse-parts.jpg",
+    "project": "Assistive Technology for Visually Impaired Children",
+    "highlight": false
+  },
+  {
+    "when": "May 2025",
+    "title": "IB Diploma · 41/45",
+    "place": "International School of The Hague",
+    "text": "7/7 in Business, Economics, Mathematics and English.",
+    "icon": "cap",
+    "image": "",
+    "project": "",
+    "highlight": false
+  },
+  {
+    "when": "Sep 2025",
+    "title": "BSc Psychology & Technology",
+    "place": "Eindhoven University of Technology",
+    "text": "How people perceive, trust and use technology, with a specialisation in robotics.",
+    "icon": "brain",
+    "image": "",
+    "project": "",
+    "highlight": false
+  },
+  {
+    "when": "Apr 2026",
+    "title": "iGEM Human Practices Captain",
+    "place": "iGEM TU Eindhoven · Team RESTART",
+    "text": "Led stakeholder research with patients, clinicians and industry experts.",
+    "icon": "dna",
+    "image": "assets/projects/igem-team.jpg",
+    "project": "iGEM 2026 · Project RESTART",
+    "highlight": false
+  },
+  {
+    "when": "Jun 2026",
+    "title": "TU/e Contest final · 2nd runner-up",
+    "place": "Eindhoven University of Technology",
+    "text": "Pitched Project RESTART on the final stage.",
+    "icon": "trophy",
+    "image": "assets/projects/igem-contest.jpg",
+    "project": "iGEM 2026 · Project RESTART",
+    "highlight": true
+  },
+  {
+    "when": "Aug 2026",
+    "title": "BSc Electrical Engineering",
+    "place": "Eindhoven University of Technology · double degree",
+    "text": "Circuits, electronics and signals, alongside Psychology & Technology.",
+    "icon": "chip",
+    "image": "",
+    "project": "",
+    "highlight": false
+  },
+  {
+    "when": "Sep 2026",
+    "title": "Laser Communication System",
+    "place": "TU/e Communication Challenge",
+    "text": "Steering a laser onto a moving 'satellite' with servos, mirrors and C.",
+    "icon": "laser",
+    "image": "assets/projects/laser-mirrors.jpg",
+    "project": "Laser Communication System",
+    "highlight": false
+  },
+  {
+    "when": "Nov 2026",
+    "title": "Gold Medal · iGEM Grand Jamboree",
+    "place": "Paris",
+    "text": "Team RESTART won Gold in the Overgraduate category.",
+    "icon": "medal",
+    "image": "assets/projects/igem-jamboree.jpg",
+    "project": "iGEM 2026 · Project RESTART",
+    "highlight": true
+  },
+  {
+    "when": "Dec 2026",
+    "title": "AI & Data Summit · Ballast Nedam",
+    "place": "Soapbox Challenges at Microsoft",
+    "text": "A decision framework for where construction robots add value.",
+    "icon": "robot",
+    "image": "assets/projects/robot-framework-pitch.jpg",
+    "project": "Where Should the Next Robot Go?",
+    "highlight": false
+  },
+  {
+    "when": "Dec 2026",
+    "title": "Joined Team IGNITE",
+    "place": "TU/e Art & Tech student team",
+    "text": "Learning how interactive light installations are designed, built and programmed.",
+    "icon": "bulb",
+    "image": "",
+    "project": "",
+    "highlight": false
+  }
+]

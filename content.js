@@ -182,11 +182,12 @@ projects: [
     status:   '',
     featured: false,
     summary:  'Designed and coded from scratch with assistive technologies.',
-    image:    '',
-    gallery:  [],
+    image:    'assets/projects/portfolio.jpg',
+    gallery:  ['assets/projects/portfolio-journey.jpg'],
     tags:     ['HTML / CSS', 'JavaScript', 'UX Design'],
     highlights: [
-      'Every section renders from one plain-text file.',
+      'Every section renders from plain-text files, with no framework or build step.',
+      'The journey map and news are edited online through Pages CMS.',
     ],
     links: [
       { label: 'Source', url: 'https://github.com/Helia007/Personal-Portfolio' },
@@ -232,19 +233,14 @@ about: {
 
   text: [
     'I study Electrical Engineering alongside Psychology & Technology at Eindhoven University of Technology, specialising in robotics. One teaches me how systems are built; the other, how we perceive and use them.',
-    'Recently: Human Practices Captain for TU/e\'s iGEM team (Gold Medal, 2026), a laser communication system in C, and Team IGNITE, TU/e\'s Art & Tech student team. Before that: an engineering internship at Shell and a top 5% of May 2025 IB candidates.',
+    'Right now I\'m building a laser communication system in C and have just joined Team IGNITE. Before that, I led stakeholder research for TU/e\'s iGEM team, which won a Gold Medal in 2026.',
   ],
 
   // One quiet list. Add a line for anything worth showing.
+  // Certificates. Add url to make "View certificate" appear.
   credentials: [
-    { title: 'BSc Electrical Engineering',                           org: 'Eindhoven University of Technology', date: '2026 — 2029' },
-    { title: 'BSc Psychology & Technology · Robotics',               org: 'Eindhoven University of Technology', date: '2025 — 2029' },
-    { title: 'Team Member, Team IGNITE',                             org: 'TU/e Art & Tech student team',       date: '2026 —' },
-    { title: 'Human Practices Captain · Gold Medal',                 org: 'iGEM TU Eindhoven',                  date: '2026' },
-    { title: '2nd runner-up, TU/e Contest 2026',                     org: 'Eindhoven University of Technology', date: '2026' },
-    { title: 'Engineering Intern, Mechanical Engineering',           org: 'Shell · Amsterdam',                  date: '2023' },
-    { title: 'International Baccalaureate — 41/45',                  org: 'International School of The Hague',  date: '2025' },
-    { title: 'Entrepreneurship',                                     org: 'Harvard Business School Online',     date: '2023' },
+    { title: 'Entrepreneurship',                            org: 'iD Tech · Harvard Business Publishing Education', date: 'May 2023', url: 'assets/certificates/entrepreneurship-2023.jpg' },
+    { title: 'The Complete Web Developer: Zero to Mastery', org: 'Udemy · 35 hours',                                date: 'Aug 2020', url: 'assets/certificates/web-developer-2020.jpg' },
   ],
 },
 

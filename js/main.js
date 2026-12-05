@@ -107,7 +107,7 @@
       if (cats.indexOf(c) === -1) cats.push(c);
     });
 
-    if (cats.length > 1) {
+    if (cats.length > 1 && projects.length > 6) {   /* filters only help once there are many projects */
       filterBar.innerHTML = ['<button class="filter is-on" data-f="all">All</button>']
         .concat(cats.map(function (c) {
           return '<button class="filter" data-f="' + esc(c) + '">' + esc(c) + '</button>';
@@ -128,7 +128,7 @@
         if (emptyEl) emptyEl.hidden = shown > 0;
       });
     } else {
-      filterBar.remove();          /* one category only — no point showing a filter */
+      filterBar.remove();          /* few projects or one category: no filter needed */
     }
   }
 
@@ -219,11 +219,13 @@
   set('aboutLead', esc(A.lead || ''));
   set('aboutText', list(A.text).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''));
   set('credentials', list(A.credentials).map(function (c) {
-    return '<div class="cred reveal">' +
-      (has(c.date) ? '<span class="cred-date">' + esc(c.date) + '</span>' : '') +
+    var inner = (has(c.date) ? '<span class="cred-date">' + esc(c.date) + '</span>' : '') +
       '<span class="cred-title">' + esc(c.title) + '</span>' +
       (has(c.org) ? '<span class="cred-org">' + esc(c.org) + '</span>' : '') +
-      '</div>';
+      (has(c.url) ? '<span class="cred-view">View certificate →</span>' : '');
+    return has(c.url)
+      ? '<a class="cred cred-link reveal" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+      : '<div class="cred reveal">' + inner + '</div>';
   }).join(''));
 
   /* ── 7. CONTACT ────────────────────────────────────────────────────── */
@@ -299,7 +301,7 @@
       nav.classList.toggle('up', y > lastY && y > 600 && !(menu && menu.classList.contains('open')));
     }
     var active = -1;
-    targets.forEach(function (t, i) { if (t && y >= t.offsetTop - 160) active = i; });
+    targets.forEach(function (t, i) { if (t && !t.hidden && y >= t.offsetTop - 160) active = i; });
     navLinks.forEach(function (l, i) { l.classList.toggle('active', i === active); });
 
     lastY = y;
@@ -362,6 +364,7 @@
     bulb:   '<path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1 1.4-1 2.5h-5c0-1.1-.2-1.9-1-2.5z"/><path d="M12 6.5v2M9.2 9l1.4 1M14.8 9l-1.4 1"/>',
     globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
     flag:   '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    code:   '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
     star:   '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
   };
   function iconSVG(name) {
@@ -396,6 +399,7 @@
     }).join(''));
     nowSection.hidden = false;
     reveal(nowSection);
+    onScroll();
   }).catch(function () { /* opened as a local file, or no data yet: the section stays hidden */ });
 
   /* JOURNEY MAP */
@@ -441,6 +445,7 @@
     });
     journey.hidden = false;
     reveal(journey);
+    onScroll();
 
     /* the trace lights up as you scroll down it */
     var fill = document.getElementById('jspineFill');

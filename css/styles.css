@@ -264,6 +264,9 @@ h1, h2, h3 { font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500
 .cred-title { display: block; font-family: 'Inter Tight', sans-serif; font-size: 1.08rem;
   font-weight: 550; letter-spacing: -.015em; line-height: 1.25; margin-bottom: .28rem; }
 .cred-org { display: block; font-size: .96rem; color: var(--text-2); }
+.cred-link { transition: background-color .25s ease, transform .3s ease; }
+.cred-link:hover { background: var(--panel-2); transform: translateY(-2px); }
+.cred-view { display: block; margin-top: .7rem; font-size: .92rem; font-weight: 500; color: var(--accent); }
 
 /* ── 11. CONTACT ─────────────────────────────────────────────────────── */
 .contact { position: relative; overflow: hidden; color: var(--on-ink);

@@ -1,8 +1,18 @@
 [
   {
+    "when": "Aug 2020",
+    "title": "The Complete Web Developer",
+    "place": "Udemy · Zero to Mastery",
+    "text": "35 hours of HTML, CSS, JavaScript and Node.js: where building things on screen started.",
+    "icon": "code",
+    "image": "",
+    "project": "",
+    "highlight": false
+  },
+  {
     "when": "May 2023",
     "title": "Entrepreneurship",
-    "place": "Harvard Business School Online",
+    "place": "iD Tech · Harvard Business Publishing Education",
     "text": "Business modelling, product development and pitching, a first taste of turning ideas into something real.",
     "icon": "spark",
     "image": "",

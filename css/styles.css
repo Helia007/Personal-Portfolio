@@ -190,6 +190,19 @@ h1, h2, h3 { font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500
 .filter.is-on { background: var(--accent); color: var(--on-accent); }
 .tile[hidden] { display: none; }
 
+/* Work, grouped: small tiles under a quiet label; click a tile for the full story */
+.gallery.grouped { display: flex; flex-direction: column; gap: clamp(2.6rem, 6vh, 3.6rem); }
+.work-group-title { display: flex; align-items: center; gap: 1rem; font-family: 'Inter', sans-serif;
+  font-size: .86rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2);
+  margin-bottom: 1.2rem; }
+.work-group-title::after { content: ''; flex: 1; height: 1px; background: var(--edge); }
+.work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.6rem 1.4rem; }
+.work-grid .tile-media { border-radius: 10px; }
+.work-grid .tile-body { padding-top: .8rem; }
+.work-grid .tile-title { font-size: 1.05rem; margin-bottom: .2rem; }
+.work-grid .tile-cat { font-size: .9rem; }
+.work-grid .tile-badge { top: .65rem; left: .65rem; font-size: .76rem; padding: .25rem .6rem; }
+
 /* ── 8. WORK — museum grid: equal tiles, evenly hung, captions beneath ── */
 .gallery {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));

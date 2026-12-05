@@ -288,6 +288,8 @@ h1, h2, h3 { font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500
 .ghost-link:hover { background: var(--accent); color: var(--on-accent); }
 .ghost-link svg { width: 15px; height: 15px; }
 .colophon { margin-top: 3rem; font-size: .95rem; color: var(--on-ink-2); }
+.edit-link { color: var(--on-ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.edit-link:hover { color: #19d3c5; }
 
 /* ── 12. DIALOG ──────────────────────────────────────────────────────── */
 .modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 1.5rem; }
@@ -322,6 +324,92 @@ h1, h2, h3 { font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500
   font-size: 1rem; font-weight: 500; transition: filter .25s ease; }
 .m-link:hover { filter: brightness(1.12); }
 
+/* ── 12b. NOW & NEXT ─────────────────────────────────────────────────── */
+.now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
+.now-card { position: relative; background: var(--panel); border-radius: 14px; padding: 1.6rem 1.7rem 1.8rem;
+  display: flex; flex-direction: column; gap: .55rem; overflow: hidden; }
+.now-card.is-next { background: var(--ink); color: var(--on-ink); }
+.now-card.is-next::before { content: ''; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 120%;
+  background: radial-gradient(closest-side, rgba(25,211,197,.28), transparent 70%); pointer-events: none; }
+.now-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; }
+.now-kind { font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.now-card.is-next .now-kind { color: #19d3c5; display: inline-flex; align-items: center; gap: .5rem; }
+.now-card.is-next .now-kind::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #19d3c5;
+  box-shadow: 0 0 0 0 rgba(25,211,197,.6); animation: ping 2.2s ease-out infinite; }
+@keyframes ping { to { box-shadow: 0 0 0 10px rgba(25,211,197,0); } }
+.now-date { font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--text-3); }
+.now-card.is-next .now-date { color: var(--on-ink-2); }
+.now-title { position: relative; font-size: 1.3rem; font-weight: 550; letter-spacing: -.02em; }
+.now-text { position: relative; color: var(--text-2); font-size: 1rem; }
+.now-card.is-next .now-text { color: var(--on-ink-2); }
+.now-link { position: relative; margin-top: auto; padding-top: .4rem; color: var(--accent); font-weight: 500; }
+
+/* ── 12c. JOURNEY — a circuit trace with milestones wired onto it ────── */
+.journey { position: relative; overflow: hidden; color: var(--on-ink); padding-bottom: clamp(4.5rem, 11vh, 8rem);
+  background: linear-gradient(180deg, #06070a 0%, #0a0e1a 50%, #06070a 100%); }
+.journey-inner { position: relative; z-index: 1; }
+.journey .chapter-title { color: var(--on-ink); }
+.journey .chapter-note { color: var(--on-ink-2); }
+
+.jmap { position: relative; display: grid; grid-template-columns: 1fr 72px 1fr; row-gap: 1.6rem; padding: 1rem 0 0; }
+.jspine { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, rgba(244,245,247,.16) 0 10px, transparent 10px 16px); }
+.jspine-fill { position: absolute; top: 0; left: 0; width: 100%; height: 0;
+  background: linear-gradient(180deg, #19d3c5, #46b8d8); box-shadow: 0 0 14px rgba(25,211,197,.7);
+  transition: height .15s linear; }
+.jspine-pulse { position: absolute; left: -2px; width: 6px; height: 70px; border-radius: 6px;
+  background: linear-gradient(180deg, transparent, #b8fff8, transparent); opacity: .8; animation: spine 6s linear infinite; }
+@keyframes spine { from { top: -70px; } to { top: 100%; } }
+
+.jyear { grid-column: 1 / -1; display: flex; justify-content: center; position: relative; z-index: 1; margin-top: .6rem; }
+.jyear span { font-family: 'JetBrains Mono', monospace; font-size: .9rem; letter-spacing: .08em; padding: .35rem .9rem;
+  border-radius: 999px; background: #0f1422; border: 1px solid rgba(25,211,197,.35); color: #b8fff8; }
+
+.jstep { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 72px 1fr; align-items: center; position: relative; }
+.jstep .jcard { grid-column: 1; grid-row: 1; justify-self: end; }
+.jstep.is-right .jcard { grid-column: 3; justify-self: start; }
+.jnode { grid-column: 2; grid-row: 1; justify-self: center; position: relative; z-index: 1;
+  width: 18px; height: 18px; border-radius: 50%; background: #06070a; border: 2px solid rgba(244,245,247,.35);
+  display: grid; place-items: center; transition: border-color .4s ease, box-shadow .4s ease, background-color .4s ease; }
+.jstep.lit .jnode { border-color: #19d3c5; background: #0b2b2a; box-shadow: 0 0 0 5px rgba(25,211,197,.12), 0 0 18px rgba(25,211,197,.6); }
+.jstep.is-key .jnode { width: 34px; height: 34px; color: #f6d77a; border-color: rgba(246,215,122,.6); }
+.jstep.is-key.lit .jnode { border-color: #f6d77a; background: #2a230d; box-shadow: 0 0 0 6px rgba(246,215,122,.12), 0 0 22px rgba(246,215,122,.55); }
+.jnode svg { width: 18px; height: 18px; }
+/* the little trace from the spine to the card */
+.jstep::before { content: ''; position: absolute; top: 50%; height: 1px; width: 36px; background: rgba(244,245,247,.18);
+  right: calc(50% + 9px); }
+.jstep.is-right::before { right: auto; left: calc(50% + 9px); }
+.jstep.lit::before { background: rgba(25,211,197,.7); }
+
+.jcard { width: min(100%, 470px); display: grid; grid-template-columns: 132px 1fr; gap: 1.1rem; align-items: center;
+  text-align: left; padding: .8rem; border-radius: 16px; background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.07); color: var(--on-ink);
+  transition: background-color .3s ease, border-color .3s ease, transform .4s cubic-bezier(.16,1,.3,1); }
+button.jcard:hover, a.jcard:hover { background: rgba(25,211,197,.09); border-color: rgba(25,211,197,.35); transform: translateY(-3px); }
+.jstep.is-key .jcard { border-color: rgba(246,215,122,.28); }
+.jmedia { position: relative; display: block; aspect-ratio: 1; border-radius: 11px; overflow: hidden; background: #0f1422; }
+.jmedia img { width: 100%; height: 100%; object-fit: cover; }
+/* no photo: a drawn tile with the milestone's icon over a small circuit grid */
+.jglyph { display: grid; place-items: center; color: #b8fff8;
+  background:
+    radial-gradient(70% 70% at 30% 25%, rgba(25,211,197,.35), transparent 70%),
+    radial-gradient(60% 60% at 80% 85%, rgba(70,184,216,.28), transparent 70%),
+    linear-gradient(rgba(244,245,247,.06) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(90deg, rgba(244,245,247,.06) 1px, transparent 1px) 0 0 / 14px 14px,
+    #0b1020; }
+.jglyph svg { width: 46%; height: 46%; filter: drop-shadow(0 0 8px rgba(25,211,197,.55)); }
+.jglyph-when { position: absolute; right: .55rem; bottom: .4rem; font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; color: rgba(184,255,248,.55); }
+.jbody { display: flex; flex-direction: column; gap: .18rem; padding-right: .4rem; min-width: 0; }
+.jwhen { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: #19d3c5; }
+.jstep.is-key .jwhen { color: #f6d77a; }
+.jtitle { font-family: 'Inter Tight', sans-serif; font-size: 1.12rem; font-weight: 550; letter-spacing: -.015em; line-height: 1.25; }
+.jplace { font-size: .9rem; color: var(--on-ink-2); }
+.jtext { font-size: .92rem; color: rgba(244,245,247,.78); margin-top: .2rem; }
+.jopen { font-size: .86rem; color: #19d3c5; margin-top: .3rem; }
+.jcard-next { grid-template-columns: 1fr; border-style: dashed; border-color: rgba(25,211,197,.4); padding: 1.1rem 1.3rem; }
+.jnext .jnode { border-style: dashed; animation: ping 2.2s ease-out infinite; }
+
 /* ── 13. MOTION ──────────────────────────────────────────────────────── */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
 .reveal.in { opacity: 1; transform: none; }
@@ -347,6 +435,14 @@ body.locked { overflow: hidden; }
   .opener-line { margin-left: 0; }
   .opener-meta { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  /* journey: spine on the left, every card on the right */
+  .jmap, .jstep { grid-template-columns: 40px 1fr; }
+  .jspine { left: 20px; }
+  .jyear { justify-content: flex-start; padding-left: 0; }
+  .jnode { grid-column: 1; }
+  .jstep .jcard, .jstep.is-right .jcard { grid-column: 2; justify-self: stretch; width: 100%; }
+  .jstep::before, .jstep.is-right::before { left: 29px; right: auto; width: 14px; }
+  .jcard { grid-template-columns: 92px 1fr; }
 }
 @media (max-width: 480px) {
   .shell { width: calc(100% - 2rem); }

@@ -33,12 +33,12 @@ profile: {
   name:     'Helia Amini',
   initials: 'HA',                          // used for the logo and as a photo fallback
   location: 'Eindhoven, Netherlands',
-  email:    'amini.helia07@gmail.com',        // ← your real email
+  email:    'helia.amini@outlook.com',       // ← your real email
   resume:   'assets/resume.pdf',           // ← replace that file with your CV
 
   // Shown as small text links at the bottom. Add or delete lines freely.
   socials: [
-    { label: 'LinkedIn', url: 'https://nl.linkedin.com/in/helia-amini-092a9027a' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/heliaamini' },
     { label: 'GitHub',   url: 'https://github.com/Helia007' },
   ],
 },
@@ -53,8 +53,8 @@ opener: {
   // The three columns under your name. Delete one to show two.
   meta: [
     { label: 'Based in', value: 'Eindhoven, NL' },
-    { label: 'Education',  value: 'EE + Psychology & Technology, TU/e' },
-    { label: 'Status',   value: 'Open to internships' },
+    { label: 'Education', value: 'EE + Psychology & Technology, TU/e' },
+    { label: 'Status',   value: 'Open to internships & part-time roles' },
   ],
 },
 
@@ -99,20 +99,77 @@ opener: {
 projects: [
 
   {
+    title:    'Laser Communication System',
+    category: 'Engineering',
+    year:     '2026',
+    role:     'Tracking software, message board and integration',
+    status:   'In progress',
+    featured: true,
+    summary:  'A team of 7+ building a system that sends text messages by laser to a moving "satellite", using PYNQ-Z2 boards programmed in C.',
+    image:    'assets/projects/laser-mirrors.jpg',
+    gallery:  ['assets/projects/laser-board.jpg', 'assets/projects/laser-pynq.jpg'],
+    tags:     ['Embedded C', 'UART', 'PWM servo control', 'Optical communication'],
+    highlights: [
+      'Tracking: calculating mirror angles from the satellite\'s position and steering the laser with PWM-controlled servos.',
+      'Message board: parsing JSON packets and passing data between boards over UART.',
+      'Co-writing the system design document: requirements, design choices and test plans.',
+    ],
+    links: [],
+  },
+
+  {
+    title:    'iGEM 2026 · Project RESTART',
+    category: 'Research',
+    year:     '2026',
+    role:     'Human Practices Captain',
+    status:   'Gold Medal',
+    featured: true,
+    summary:  'A synthetic-biology project on targeted immunosuppression in organ transplantation, awarded a Gold Medal at iGEM 2026 (Overgraduate).',
+    image:    'assets/projects/igem-pitch.jpg',
+    gallery:  ['assets/projects/igem-jamboree.jpg', 'assets/projects/igem-contest.jpg', 'assets/projects/igem-team.jpg'],
+    tags:     ['Qualitative research', 'Stakeholder engagement', 'Pitching'],
+    highlights: [
+      'Led stakeholder engagement and qualitative research with patients, clinicians, researchers and industry experts.',
+      'Turned their input into decisions that shaped the project.',
+      'Pitched the project at the TU/e Contest 2026 final, where the team finished 2nd runner-up.',
+      'Presented with the team at the iGEM Grand Jamboree in Paris (November 2026).',
+    ],
+    links: [],
+  },
+
+  {
+    title:    'Where Should the Next Robot Go?',
+    category: 'Strategy',
+    year:     '2026',
+    role:     'Research, idea, slides and pitch',
+    status:   '',
+    featured: true,
+    summary:  'A consulting challenge for Ballast Nedam at the AI & Data Summit (Soapbox Challenges, Microsoft): a decision framework for where construction robots add value.',
+    image:    'assets/projects/robot-framework-pitch.jpg',
+    gallery:  ['assets/projects/robot-framework-pitch-full.jpg', 'assets/projects/robot-framework-teamwork.jpg', 'assets/projects/robot-framework-team.jpg'],
+    tags:     ['Decision frameworks', 'Robotics strategy', 'Research', 'Pitching'],
+    highlights: [
+      'As a team, built a weighted scoring framework: use a robot, test it first, or keep people.',
+      'Applied it to the company\'s bricklaying robot across 7 use cases, using real project data.',
+      'Researched construction robotics, built the slides and pitched to the judges.',
+    ],
+    links: [],
+  },
+
+  {
     title:    'Assistive Technology for Visually Impaired Children',
     category: 'Engineering',
-    year:     '2024',
+    year:     '2024–25',
     role:     'Concept, CAD and prototyping',
-    status:   'Complete',
+    status:   '',
     featured: false,
     summary:  'A learning device built with former LightHouse school members in The Hague, closing the gap for visually impaired children in mainstream classrooms.',
-    image:    '',
-    gallery:  [],
+    image:    'assets/projects/lighthouse-parts.jpg',
+    gallery:  ['assets/projects/lighthouse-box.jpg', 'assets/projects/lighthouse-drawing.jpg'],
     tags:     ['Product Development', 'CAD', 'Inclusive design'],
     highlights: [
       'Interviewed teachers and specialists to find where existing classroom material fails.',
       'Turned those findings into a physical concept, iterated across several CAD versions.',
-      'Building toward a prototype for real classroom testing.',
     ],
     links: [],
   },
@@ -132,7 +189,7 @@ projects: [
       'Every section renders from one plain-text file.',
     ],
     links: [
-      { label: 'Source', url: 'https://github.com/Helia007' },
+      { label: 'Source', url: 'https://github.com/Helia007/Personal-Portfolio' },
     ],
   },
 
@@ -147,19 +204,19 @@ projects: [
 skills: [
   {
     group: 'Electrical & Hardware',
-    items: ['Circuit Analysis', 'Signals & Systems', 'CAD Design', 'Prototyping', 'Measurement & Test'],
+    items: ['Circuit Analysis', 'Signals & Systems', 'Embedded C (PYNQ-Z2)', 'UART & PWM', 'CAD & Prototyping'],
   },
   {
     group: 'Software & Data',
-    items: ['Python', 'R programming', 'HTML / CSS / JavaScript', 'Node.js', 'Data Analysis'],
+    items: ['C', 'MATLAB', 'R', 'Python (basics)', 'Data Analysis'],
   },
   {
-    group: 'Human Factors',
-    items: ['UX Research', 'User Testing', 'Market research'],
+    group: 'Research',
+    items: ['Qualitative & quantitative research design', 'Stakeholder interviews', 'User research'],
   },
   {
     group: 'Working Practice',
-    items: ['Technical Writing', 'Public Speaking', 'Entrepreneurship', 'English · Dutch · Farsi · Portoguese · Spanish'],
+    items: ['Presenting & pitching', 'Teamwork', 'Leadership', 'English · Persian · Spanish · Portuguese · Dutch'],
   },
 ],
 
@@ -168,23 +225,26 @@ skills: [
    ═══════════════════════════════════════════════════════════════════════════ */
 about: {
   // The one big line at the top of the page. Two sentences maximum.
-  lead: 'Every system eventually meets a person. I work on that moment.',
+  lead: 'Bridging the gap between intelligent technology and human behaviour.',
 
   photo:    'assets/photo.jpg',            // '' shows your initials instead
   photoAlt: 'Helia Amini',
 
   text: [
-    'I study Electrical Engineering alongside Psychology & Technology at Eindhoven University of Technology. One teaches me how systems are built; the other, who they are built for.',
-    'Before that: an engineering internship at Shell, entrepreneurship training at Harvard Business School, and a top 5% of May 2025 IB candidates.',
+    'I study Electrical Engineering alongside Psychology & Technology at Eindhoven University of Technology, specialising in robotics. One teaches me how systems are built; the other, how we perceive and use them.',
+    'Recently: Human Practices Captain for TU/e\'s iGEM team (Gold Medal, 2026), a laser communication system in C, and Team IGNITE, TU/e\'s Art & Tech student team. Before that: an engineering internship at Shell and a top 5% of May 2025 IB candidates.',
   ],
 
   // One quiet list. Add a line for anything worth showing.
   credentials: [
-    { title: 'BSc Electrical Engineering + Psychology & Technology', org: 'Eindhoven University of Technology', date: '2025 — 2028' },
+    { title: 'BSc Electrical Engineering',                           org: 'Eindhoven University of Technology', date: '2026 — 2029' },
+    { title: 'BSc Psychology & Technology · Robotics',               org: 'Eindhoven University of Technology', date: '2025 — 2029' },
+    { title: 'Team Member, Team IGNITE',                             org: 'TU/e Art & Tech student team',       date: '2026 —' },
+    { title: 'Human Practices Captain · Gold Medal',                 org: 'iGEM TU Eindhoven',                  date: '2026' },
+    { title: '2nd runner-up, TU/e Contest 2026',                     org: 'Eindhoven University of Technology', date: '2026' },
     { title: 'Engineering Intern, Mechanical Engineering',           org: 'Shell · Amsterdam',                  date: '2023' },
     { title: 'International Baccalaureate — 41/45',                  org: 'International School of The Hague',  date: '2025' },
-    { title: 'Entrepreneurship',                                     org: 'Harvard Business School',            date: '2023' },
-    { title: 'The Complete Web Developer',                           org: 'Udemy',                              date: '2023' },
+    { title: 'Entrepreneurship',                                     org: 'Harvard Business School Online',     date: '2023' },
   ],
 },
 

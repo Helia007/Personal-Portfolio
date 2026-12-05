@@ -47,6 +47,30 @@ to remove the light, delete the `<span class="glow">` elements from
 Accent colour is deep teal (`--accent`), used for links, hover states and the
 status badge — nothing else.
 
+## ✍️ Editing online (no code)
+
+The **Now & next** cards and the **Journey** map are edited in your browser:
+
+1. Go to **[app.pagescms.org](https://app.pagescms.org)** (or click *Edit site* at
+   the bottom of your website, which opens `/admin`).
+2. Sign in with GitHub. The first time, install the Pages CMS GitHub App on your
+   account and give it access to **Personal-Portfolio**.
+3. Open the repository. You'll see two editors:
+   - **Now & next:** add news or something coming up (date, type, title, short text, optional link).
+     "Coming up" items show first in a dark card until their date passes, then they move to news.
+   - **Journey map:** add a milestone (when, title, place, one line, an icon,
+     an optional photo, and optionally the exact title of a project it should open).
+4. Click **Save**. That commits the change, and GitHub Pages updates the site within a minute or two.
+
+The content lives in `data/updates.json` and `data/journey.json`; uploads go to
+`assets/uploads/`. The editor's setup is in `.pages.yml`.
+
+To preview these two sections on your own computer, open the folder with a tiny
+server (`python3 -m http.server`) instead of double-clicking `index.html`;
+browsers block loading the data files from a plain file.
+
+---
+
 ## ⭐ Adding a project
 
 1. Open `content.js`, go to **section [4]**.

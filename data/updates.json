@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2026-12-10",
+    "kind": "upcoming",
+    "title": "Brabant Water Sprintday",
+    "text": "A one-day innovation sprint: reinventing the water meter so customers can install it safely themselves, using sensors and AI.",
+    "link": ""
+  },
+  {
+    "date": "2026-12-01",
+    "kind": "news",
+    "title": "Joined Team IGNITE",
+    "text": "I'm now part of TU/e's Art & Tech student team, building interactive light installations.",
+    "link": ""
+  },
+  {
+    "date": "2026-11-16",
+    "kind": "news",
+    "title": "Gold Medal at iGEM 2026",
+    "text": "Team RESTART won a Gold Medal at the iGEM Grand Jamboree in Paris.",
+    "link": ""
+  }
+]

@@ -1,0 +1,67 @@
+# Pages CMS — lets you edit the site online at https://app.pagescms.org
+# (sign in with GitHub, open this repository). Every save is a commit,
+# and GitHub Pages republishes the site a minute later.
+
+media:
+  input: assets/uploads
+  output: assets/uploads
+
+content:
+  - name: updates
+    label: Now & next (news + coming up)
+    type: file
+    path: data/updates.json
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: date
+      - name: kind
+        label: Type
+        type: select
+        options:
+          values:
+            - { value: upcoming, label: "Coming up" }
+            - { value: news, label: "News" }
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: Short description
+        type: text
+      - name: link
+        label: Link (optional)
+        type: string
+
+  - name: journey
+    label: Journey map
+    type: file
+    path: data/journey.json
+    list: true
+    fields:
+      - name: when
+        label: When (e.g. "Sep 2026")
+        type: string
+      - name: title
+        label: Title
+        type: string
+      - name: place
+        label: Where / with whom
+        type: string
+      - name: text
+        label: One line about it
+        type: text
+      - name: icon
+        label: Icon (used when there is no photo)
+        type: select
+        options:
+          values: [spark, gear, hand, cap, brain, dna, trophy, chip, laser, medal, robot, bulb, globe, flag, star]
+      - name: image
+        label: Photo (optional)
+        type: image
+      - name: project
+        label: Opens this project (exact project title, optional)
+        type: string
+      - name: highlight
+        label: Highlight as a milestone
+        type: boolean

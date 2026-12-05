@@ -311,19 +311,153 @@
   onScroll();
 
   /* ── 11. REVEAL ────────────────────────────────────────────────────── */
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var siblings = $$('.reveal', en.target.parentElement);
-        en.target.style.transitionDelay = Math.min(siblings.indexOf(en.target), 4) * 90 + 'ms';
-        en.target.classList.add('in');
-        io.unobserve(en.target);
-      });
-    }, { threshold: .06, rootMargin: '0px 0px -60px 0px' });
-    $$('.reveal').forEach(function (el) { io.observe(el); });
-  } else {
-    $$('.reveal').forEach(function (el) { el.classList.add('in'); });
+  var io = ('IntersectionObserver' in window && !reduceMotion) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var siblings = $$('.reveal', en.target.parentElement);
+      en.target.style.transitionDelay = Math.min(siblings.indexOf(en.target), 4) * 90 + 'ms';
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    });
+  }, { threshold: .06, rootMargin: '0px 0px -60px 0px' }) : null;
+  function reveal(root) {
+    $$('.reveal:not(.in)', root).forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); });
   }
+  reveal(document);
+
+  /* ── 12. DATA FILES — edited online with Pages CMS (see .pages.yml) ── */
+  function loadJSON(path) {
+    return fetch(path + '?v=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error(path + ' ' + r.status);
+      return r.json();
+    });
+  }
+  function projectIndex(title) {
+    if (!has(title)) return -1;
+    for (var i = 0; i < projects.length; i++) if (projects[i].title === title) return i;
+    return -1;
+  }
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function parseDate(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function fmtDate(d, withDay) {
+    return (withDay ? d.getDate() + ' ' : '') + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  /* line icons for milestones without a photo */
+  var ICONS = {
+    spark:  '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/><circle cx="12" cy="12" r="2.2"/>',
+    gear:   '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/><circle cx="12" cy="12" r="6.6"/>',
+    hand:   '<path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 11V4.5a1.5 1.5 0 0 1 3 0V11M13 11V5.5a1.5 1.5 0 0 1 3 0V12M16 12V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 6 17.5L4 14a1.5 1.5 0 0 1 2.6-1.5L7 13"/>',
+    cap:    '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+    brain:  '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/><path d="M12 9h2.5M12 14h3"/>',
+    dna:    '<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8.5 7h7M8.5 17h7M10 12h4"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',
+    chip:   '<rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/>',
+    laser:  '<path d="M3 17h5l3-3"/><rect x="2" y="15" width="6" height="4" rx="1"/><path d="M11 14l9-9M16 5h4v4"/><circle cx="20.5" cy="18.5" r="1.5"/><path d="M14 14.5l5.4 3.3"/>',
+    medal:  '<path d="M8 3l3 6M16 3l-3 6M8 3h8"/><circle cx="12" cy="15" r="5.5"/><path d="M12 12.3l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/>',
+    robot:  '<rect x="5" y="8" width="14" height="10" rx="2.5"/><path d="M12 4v4M9 21v-3M15 21v-3M2.5 13H5M19 13h2.5"/><circle cx="9.3" cy="12.5" r="1.1"/><circle cx="14.7" cy="12.5" r="1.1"/><circle cx="12" cy="3.5" r=".8"/>',
+    bulb:   '<path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1 1.4-1 2.5h-5c0-1.1-.2-1.9-1-2.5z"/><path d="M12 6.5v2M9.2 9l1.4 1M14.8 9l-1.4 1"/>',
+    globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+    flag:   '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    star:   '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
+  };
+  function iconSVG(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (ICONS[name] || ICONS.flag) + '</svg>';
+  }
+
+  /* NOW & NEXT */
+  var nowSection = document.getElementById('now');
+  loadJSON('data/updates.json').then(function (items) {
+    items = list(items).filter(function (u) { return u && has(u.title); });
+    if (!items.length || !nowSection) return;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var upcoming = [], latest = [];
+    items.forEach(function (u) {
+      var d = parseDate(u.date);
+      var isNext = u.kind === 'upcoming' && d && d >= today;
+      (isNext ? upcoming : latest).push({ u: u, d: d, next: isNext });
+    });
+    upcoming.sort(function (a, b) { return a.d - b.d; });
+    latest.sort(function (a, b) { return (b.d || 0) - (a.d || 0); });
+    set('nowGrid', upcoming.concat(latest).slice(0, 6).map(function (x) {
+      var u = x.u;
+      var when = x.d ? fmtDate(x.d, x.next) : '';
+      return '<article class="now-card reveal' + (x.next ? ' is-next' : '') + '">' +
+        '<div class="now-top"><span class="now-kind">' + (x.next ? 'Coming up' : 'News') + '</span>' +
+        (when ? '<span class="now-date">' + esc(when) + '</span>' : '') + '</div>' +
+        '<h3 class="now-title">' + esc(u.title) + '</h3>' +
+        (has(u.text) ? '<p class="now-text">' + esc(u.text) + '</p>' : '') +
+        (has(u.link) ? '<a class="now-link" href="' + esc(u.link) + '" target="_blank" rel="noopener">Read more →</a>' : '') +
+        '</article>';
+    }).join(''));
+    nowSection.hidden = false;
+    reveal(nowSection);
+  }).catch(function () { /* opened as a local file, or no data yet: the section stays hidden */ });
+
+  /* JOURNEY MAP */
+  var journey = document.getElementById('journey');
+  var jmap = document.getElementById('jmap');
+  loadJSON('data/journey.json').then(function (steps) {
+    steps = list(steps).filter(function (s) { return s && has(s.title); });
+    if (!steps.length || !journey || !jmap) return;
+    var lastYear = '';
+    var html = steps.map(function (s, i) {
+      var year = (String(s.when || '').match(/\d{4}/) || [''])[0];
+      var marker = year && year !== lastYear ? '<li class="jyear reveal"><span>' + esc(year) + '</span></li>' : '';
+      if (year) lastYear = year;
+      var pi = projectIndex(s.project);
+      var media = has(s.image)
+        ? '<span class="jmedia"><img src="' + esc(s.image) + '" alt="" loading="lazy" data-fallback="drop"></span>'
+        : '<span class="jmedia jglyph">' + iconSVG(s.icon) + '<span class="jglyph-when">' + esc(year) + '</span></span>';
+      var inner = media +
+        '<span class="jbody">' +
+          '<span class="jwhen">' + esc(s.when || '') + '</span>' +
+          '<span class="jtitle">' + esc(s.title) + '</span>' +
+          (has(s.place) ? '<span class="jplace">' + esc(s.place) + '</span>' : '') +
+          (has(s.text) ? '<span class="jtext">' + esc(s.text) + '</span>' : '') +
+          (pi > -1 ? '<span class="jopen">Open project →</span>' : '') +
+        '</span>';
+      return marker + '<li class="jstep reveal' + (i % 2 ? ' is-right' : '') + (s.highlight ? ' is-key' : '') + '">' +
+        '<span class="jnode" aria-hidden="true">' + (s.highlight ? iconSVG('star') : '') + '</span>' +
+        (pi > -1 ? '<button class="jcard" data-p="' + pi + '">' + inner + '</button>' : '<div class="jcard">' + inner + '</div>') +
+        '</li>';
+    }).join('');
+    html += '<li class="jstep jnext reveal' + (steps.length % 2 ? ' is-right' : '') + '"><span class="jnode" aria-hidden="true"></span>' +
+      '<a class="jcard jcard-next" href="#now"><span class="jbody"><span class="jwhen">Next</span>' +
+      '<span class="jtitle">The next chapter</span><span class="jtext">See what\'s coming up →</span></span></a></li>';
+    jmap.insertAdjacentHTML('beforeend', html);
+    $$('img[data-fallback]', jmap).forEach(function (img) {
+      img.addEventListener('error', function () {
+        var m = img.closest('.jmedia'); if (m) m.remove();
+      }, { once: true });
+    });
+    jmap.addEventListener('click', function (e) {
+      var b = e.target.closest('.jcard[data-p]');
+      if (b) openProject(parseInt(b.getAttribute('data-p'), 10));
+    });
+    journey.hidden = false;
+    reveal(journey);
+
+    /* the trace lights up as you scroll down it */
+    var fill = document.getElementById('jspineFill');
+    var nodes = $$('.jstep', jmap);
+    var jTick = false;
+    function onJourneyScroll() {
+      jTick = false;
+      var r = jmap.getBoundingClientRect(), mid = window.innerHeight * 0.62;
+      var p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+      if (fill) fill.style.height = (p * 100).toFixed(2) + '%';
+      nodes.forEach(function (n) { n.classList.toggle('lit', n.getBoundingClientRect().top + 24 < mid); });
+    }
+    window.addEventListener('scroll', function () {
+      if (!jTick) { jTick = true; requestAnimationFrame(onJourneyScroll); }
+    }, { passive: true });
+    window.addEventListener('resize', onJourneyScroll);
+    onJourneyScroll();
+  }).catch(function () { /* opened as a local file, or no data yet: the section stays hidden */ });
 
 })();

@@ -99,25 +99,6 @@ opener: {
 projects: [
 
   {
-    title:    'Laser Communication System',
-    category: 'Engineering',
-    year:     '2026',
-    role:     'Tracking software, message board and integration',
-    status:   'In progress',
-    featured: true,
-    summary:  'A team of 7+ building a system that sends text messages by laser to a moving "satellite", using PYNQ-Z2 boards programmed in C.',
-    image:    'assets/projects/laser-mirrors.jpg',
-    gallery:  ['assets/projects/laser-board.jpg', 'assets/projects/laser-pynq.jpg'],
-    tags:     ['Embedded C', 'UART', 'PWM servo control', 'Optical communication'],
-    highlights: [
-      'Tracking: calculating mirror angles from the satellite\'s position and steering the laser with PWM-controlled servos.',
-      'Message board: parsing JSON packets and passing data between boards over UART.',
-      'Co-writing the system design document: requirements, design choices and test plans.',
-    ],
-    links: [],
-  },
-
-  {
     title:    'iGEM 2026 · Project RESTART',
     category: 'Research',
     year:     '2026',
@@ -157,6 +138,25 @@ projects: [
   },
 
   {
+    title:    'Laser Communication System',
+    category: 'Engineering',
+    year:     '2026',
+    role:     'Tracking software, message board and integration',
+    status:   'In progress',
+    featured: true,
+    summary:  'A team of 7+ building a system that sends text messages by laser to a moving "satellite", using PYNQ-Z2 boards programmed in C.',
+    image:    'assets/projects/laser-mirrors.jpg',
+    gallery:  ['assets/projects/laser-board.jpg', 'assets/projects/laser-pynq.jpg'],
+    tags:     ['Embedded C', 'UART', 'PWM servo control', 'Optical communication'],
+    highlights: [
+      'Tracking: calculating mirror angles from the satellite\'s position and steering the laser with PWM-controlled servos.',
+      'Message board: parsing JSON packets and passing data between boards over UART.',
+      'Co-writing the system design document: requirements, design choices and test plans.',
+    ],
+    links: [],
+  },
+
+  {
     title:    'Assistive Technology for Visually Impaired Children',
     category: 'Engineering',
     year:     '2024–25',
@@ -172,26 +172,6 @@ projects: [
       'Turned those findings into a physical concept, iterated across several CAD versions.',
     ],
     links: [],
-  },
-
-  {
-    title:    'This Portfolio',
-    category: 'Design',
-    year:     '2026',
-    role:     'Design and front-end build',
-    status:   '',
-    featured: false,
-    summary:  'Designed and coded from scratch with assistive technologies.',
-    image:    'assets/projects/portfolio.jpg',
-    gallery:  ['assets/projects/portfolio-journey.jpg'],
-    tags:     ['HTML / CSS', 'JavaScript', 'UX Design'],
-    highlights: [
-      'Every section renders from plain-text files, with no framework or build step.',
-      'The journey map and news are edited online through Pages CMS.',
-    ],
-    links: [
-      { label: 'Source', url: 'https://github.com/Helia007/Personal-Portfolio' },
-    ],
   },
 
 

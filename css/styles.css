@@ -242,6 +242,8 @@ h1, h2, h3 { font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500
   background: radial-gradient(80% 70% at 28% 22%, rgba(10,140,130,.16), transparent 70%),
               radial-gradient(70% 60% at 78% 82%, rgba(11,111,140,.13), transparent 72%); }
 .cover span { position: relative; font-size: .98rem; color: var(--text-3); }
+.glyph-cover { position: absolute; inset: 0; }
+.glyph-cover svg { width: 30%; height: 30%; }
 .empty-note { color: var(--text-2); padding: 3rem 0; }
 
 /* ── 9. CAPABILITIES — solid blocks ──────────────────────────────────── */

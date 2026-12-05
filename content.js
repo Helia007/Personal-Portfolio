@@ -79,6 +79,7 @@ opener: {
      featured: false,                           // true = shown first in the gallery
      summary:  'One sentence. It appears in the popup, not on the grid.',
      image:    'assets/projects/my-photo.jpg',  // '' = quiet placeholder
+     icon:     'bulb',                          // drawn tile when there is no image (see .pages.yml for names)
      gallery:  [],
      tags:     ['Skill one', 'Skill two'],
      highlights: [
@@ -124,6 +125,28 @@ projects: [
   },
 
   {
+    title:    'Team IGNITE',
+    group:    'Student teams & competitions',
+    category: 'Student team',
+    year:     '2026',
+    role:     'Team member',
+    status:   'Just joined',
+    featured: false,
+    summary:  'TU/e\'s Art & Tech student team, designing and building interactive light installations, known for its work at GLOW Eindhoven.',
+    image:    '',
+    icon:     'bulb',                        // drawn tile until there is a photo or logo
+    gallery:  [],
+    tags:     ['Electronics', 'Interactive light', 'Teamwork'],
+    highlights: [
+      'Joined in December 2026.',
+      'Learning how interactive light installations are designed, built and programmed.',
+    ],
+    links: [
+      { label: 'About Team IGNITE', url: 'https://www.tue.nl/universiteit/community/team-ignite' },
+    ],
+  },
+
+  {
     title:    'Where Should the Next Robot Go?',
     group:    'Challenges & collaborations',
     category: 'Strategy',
@@ -165,7 +188,7 @@ projects: [
 
   {
     title:    'Assistive Technology for Visually Impaired Children',
-    group:    'Challenges & collaborations',
+    group:    'Projects',
     category: 'Engineering',
     year:     '2024–25',
     role:     'Concept, CAD and prototyping',

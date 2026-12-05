@@ -71,6 +71,7 @@ opener: {
    ── TEMPLATE — copy from here ────────────────────────────────────────────
    {
      title:    'Name of the project',
+     group:    'Projects',                      // one of workGroups below
      category: 'Engineering',                   // becomes a filter link
      year:     '2026',
      role:     'What you did',
@@ -96,10 +97,14 @@ opener: {
    Best size: 1600 × 1000 px. Lowercase filenames, no spaces.
    This design leans on images — a real photo beats a placeholder every time.
    ═══════════════════════════════════════════════════════════════════════════ */
+// Work is shown in these groups, in this order. Give each project a group: '...'
+workGroups: ['Student teams & competitions', 'Challenges & collaborations', 'Projects'],
+
 projects: [
 
   {
     title:    'iGEM 2026 · Project RESTART',
+    group:    'Student teams & competitions',
     category: 'Research',
     year:     '2026',
     role:     'Human Practices Captain',
@@ -120,6 +125,7 @@ projects: [
 
   {
     title:    'Where Should the Next Robot Go?',
+    group:    'Challenges & collaborations',
     category: 'Strategy',
     year:     '2026',
     role:     'Research, idea, slides and pitch',
@@ -139,6 +145,7 @@ projects: [
 
   {
     title:    'Laser Communication System',
+    group:    'Projects',
     category: 'Engineering',
     year:     '2026',
     role:     'Tracking software, message board and integration',
@@ -158,6 +165,7 @@ projects: [
 
   {
     title:    'Assistive Technology for Visually Impaired Children',
+    group:    'Challenges & collaborations',
     category: 'Engineering',
     year:     '2024–25',
     role:     'Concept, CAD and prototyping',

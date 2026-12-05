@@ -72,10 +72,7 @@
 
   var gallery = document.getElementById('gallery');
   if (gallery) {
-    gallery.innerHTML = projects.map(function (p, i) {
-      var cat = [];
-      if (has(p.category)) cat.push(esc(p.category));
-      if (has(p.year))     cat.push(esc(p.year));
+    function tileHTML(p, i) {
       return '<article class="tile reveal" data-i="' + i + '">' +
         '<button class="tile-btn" aria-haspopup="dialog">' +
           '<span class="tile-media">' +
@@ -84,9 +81,25 @@
           '</span>' +
           '<span class="tile-body">' +
             '<span class="tile-title">' + esc(p.title) + '</span>' +
-            (cat.length ? '<span class="tile-cat">' + cat.join(' · ') + '</span>' : '') +
+            (has(p.year) ? '<span class="tile-cat">' + esc(p.year) + '</span>' : '') +
           '</span>' +
         '</button></article>';
+    }
+    /* grouped: student teams, challenges & collaborations, projects (order from content.js) */
+    var order = list(D.workGroups);
+    projects.forEach(function (p) {
+      var g = has(p.group) ? p.group : 'Projects';
+      if (order.indexOf(g) === -1) order.push(g);
+    });
+    gallery.classList.add('grouped');
+    gallery.innerHTML = order.map(function (g) {
+      var tiles = projects.map(function (p, i) {
+        return (has(p.group) ? p.group : 'Projects') === g ? tileHTML(p, i) : '';
+      }).join('');
+      if (!tiles) return '';
+      return '<section class="work-group">' +
+        '<h3 class="work-group-title reveal">' + esc(g) + '</h3>' +
+        '<div class="work-grid">' + tiles + '</div></section>';
     }).join('');
     $$('.tile', gallery).forEach(function (el) {
       wireFallbacks(el, projects[parseInt(el.getAttribute('data-i'), 10)]);
@@ -408,6 +421,18 @@
   loadJSON('data/journey.json').then(function (steps) {
     steps = list(steps).filter(function (s) { return s && has(s.title); });
     if (!steps.length || !journey || !jmap) return;
+    /* newest first: sorted by the month and year written in "when" */
+    var MON = 'janfebmaraprmayjunjulaugsepoctnovdec';
+    function key(s) {
+      var w = String(s.when || '').toLowerCase();
+      var ys = w.match(/\d{4}/g) || ['0'], y = +ys[ys.length - 1];
+      var mo = w.match(/[a-z]{3}/g) || [], m = 0;
+      mo.forEach(function (t) { var k = MON.indexOf(t); if (k > -1 && k % 3 === 0) m = k / 3 + 1; });
+      return y * 13 + m;
+    }
+    steps = steps.map(function (s, i) { return { s: s, i: i }; })
+      .sort(function (a, b) { return key(b.s) - key(a.s) || b.i - a.i; })
+      .map(function (x) { return x.s; });
     var lastYear = '';
     var html = steps.map(function (s, i) {
       var year = (String(s.when || '').match(/\d{4}/) || [''])[0];
@@ -430,9 +455,6 @@
         (pi > -1 ? '<button class="jcard" data-p="' + pi + '">' + inner + '</button>' : '<div class="jcard">' + inner + '</div>') +
         '</li>';
     }).join('');
-    html += '<li class="jstep jnext reveal' + (steps.length % 2 ? ' is-right' : '') + '"><span class="jnode" aria-hidden="true"></span>' +
-      '<a class="jcard jcard-next" href="#now"><span class="jbody"><span class="jwhen">Next</span>' +
-      '<span class="jtitle">The next chapter</span><span class="jtext">See what\'s coming up →</span></span></a></li>';
     jmap.insertAdjacentHTML('beforeend', html);
     $$('img[data-fallback]', jmap).forEach(function (img) {
       img.addEventListener('error', function () {
